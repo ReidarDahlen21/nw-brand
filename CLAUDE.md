@@ -158,6 +158,12 @@ Qué agrega, todo con prefijo `--app-`:
   color nuevo.
 - **Aviso e información** (`--app-warning`, `--app-info`), con la misma
   construcción base/`-soft`/`-deep`.
+- **La barra de scroll de un panel** (`--app-scroll-*` y la clase
+  `.app-scroll`, la única clase de la capa): fina (6px), navy al 28 % sobre
+  un riel transparente, champagne al agarrarla. Va en el elemento con
+  `overflow` de un panel que baja solo, como la lista de Recomendaciones de
+  Órbita. Las propiedades estándar van sólo para Firefox (`@supports`):
+  desde Chrome 121 anulan los `::-webkit-scrollbar` y se pierde el hover.
 
 Dos reglas que sostienen todo esto:
 

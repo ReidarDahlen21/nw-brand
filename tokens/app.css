@@ -247,6 +247,21 @@
   --app-chart-6: color-mix(in oklab, var(--app-info) 75%, var(--color-navy));
   --app-chart-otro: var(--color-slate);
 
+  /* ── La barra de scroll de un panel ───────────────────────
+     Un panel con scroll propio (la lista de Recomendaciones de Órbita, que
+     baja sola mientras el detalle queda fijo al costado) no puede esconder
+     la barra: es lo único que dice que hay más abajo. La del navegador es
+     gris y ancha, de otro producto. Ésta es fina, navy recesivo sobre un
+     riel que no se ve, y se enciende en champagne al agarrarla: champagne
+     como relleno, nunca como tinta. Se usa con la clase `.app-scroll`, abajo
+     del `:root`. Salió del prototipo de Recomendaciones en Órbita (#960 de
+     nucleo-wealth). */
+
+  --app-scroll-w: 6px;
+  --app-scroll-thumb: color-mix(in oklab, var(--color-navy) 28%, transparent);
+  --app-scroll-thumb-hover: var(--color-champagne);
+  --app-scroll-track: transparent;
+
   /* ── Esta capa es sólo para fondo claro ───────────────────
      Las ocho variantes de arriba asumen que el contenido va sobre hueso, que
      es lo que decidió ADR 0008 de piramide-inversiones: la Aplicación lleva
@@ -271,4 +286,39 @@
      lejos de champagne y sí se pueden mezclar hacia hueso (medido: 6,5 a
      7,1:1 sobre navy al 55 %; ganancia y pérdida ya lo hacen al 75 %, ver
      `--app-gain-on-dark`). El aviso es el único caso especial. */
+}
+
+/* ── .app-scroll ─────────────────────────────────────────────
+   La única clase de esta capa: la barra de scroll de un panel, con los
+   tokens `--app-scroll-*`. Va en el elemento que tiene el `overflow`.
+   Chrome, Edge y Safari usan los pseudo-elementos `::-webkit-scrollbar`,
+   con el ancho exacto y el hover. Firefox no los tiene y usa
+   `scrollbar-width`/`scrollbar-color` ("thin" y sin hover). Las dos
+   propiedades estándar van dentro del `@supports` a propósito: desde
+   Chrome 121, si están puestas, Chrome ignora los `::-webkit-scrollbar` y
+   se pierden el ancho y el hover. */
+
+@supports not selector(::-webkit-scrollbar) {
+  .app-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-scroll-thumb) var(--app-scroll-track);
+  }
+}
+
+.app-scroll::-webkit-scrollbar {
+  width: var(--app-scroll-w);
+  height: var(--app-scroll-w);
+}
+
+.app-scroll::-webkit-scrollbar-track {
+  background: var(--app-scroll-track);
+}
+
+.app-scroll::-webkit-scrollbar-thumb {
+  background: var(--app-scroll-thumb);
+  border-radius: 999px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--app-scroll-thumb-hover);
 }
