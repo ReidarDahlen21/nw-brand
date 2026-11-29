@@ -2,7 +2,8 @@ import React from 'react';
 import { Icon } from '../core/Icon.jsx';
 // La × es un <button> real: se alcanza con Tab, cierra con Enter o espacio y el
 // lector de pantalla la anuncia como "Cerrar". El foco se dibuja sólo con teclado
-// (:focus-visible), con --shadow-focus, como en Tabs.
+// (:focus-visible). Sobre navy, --shadow-focus (champagne al 45%) no llega a 3:1:
+// el anillo es --focus-ring sólido.
 const tones={success:'var(--color-success)',danger:'var(--color-danger)',neutral:'var(--color-navy)'};
 export function Toast({tone='neutral',children,onClose}){
 const [hover,setHover]=React.useState(false);
@@ -12,7 +13,7 @@ React.createElement('span',{style:{flex:1}},children),
 onClose&&React.createElement('button',{type:'button','aria-label':'Cerrar',onClick:onClose,
 onFocus:e=>setFocus(e.currentTarget.matches(':focus-visible')),onBlur:()=>setFocus(false),
 onMouseEnter:()=>setHover(true),onMouseLeave:()=>setHover(false),
-style:{appearance:'none',background:'none',border:'none',padding:0,margin:0,cursor:'pointer',color:hover||focus?'var(--color-hueso)':'var(--slate-tint-40)',display:'inline-flex',borderRadius:'var(--radius-s)',outline:'none',boxShadow:focus?'var(--shadow-focus)':'none',transition:'color var(--duration-fast)'}},
+style:{appearance:'none',background:'none',border:'none',padding:0,margin:0,cursor:'pointer',color:hover||focus?'var(--color-hueso)':'var(--slate-tint-40)',display:'inline-flex',borderRadius:'var(--radius-s)',outline:'none',boxShadow:focus?'0 0 0 2px var(--focus-ring)':'none',transition:'color var(--duration-fast)'}},
 React.createElement(Icon,{name:'x',size:16}))
 );
 }
