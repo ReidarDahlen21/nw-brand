@@ -69,9 +69,8 @@
      no "esto va en 16px". Todos por referencia: no hay un valor nuevo.
 
      El rótulo (en mayúsculas, con tracking) y la cifra destacada no son un
-     escalón más: el rótulo comparte las mayúsculas con el título de una
-     sección y lo separa el tamaño (11px contra 16px), y la cifra es el dato
-     que una tarjeta de métrica existe para mostrar. */
+     escalón más: el rótulo se lee por la forma y no por el tamaño, y la
+     cifra es el dato que una tarjeta de métrica existe para mostrar. */
 
   --app-text-titulo: var(--text-display-m);  /* 28px — el título de la página, uno por pantalla */
   --app-text-seccion: var(--app-text-l);     /* 16px — el título de una sección, una tarjeta o un panel */
