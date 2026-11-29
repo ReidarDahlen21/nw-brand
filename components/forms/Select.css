@@ -1,0 +1,149 @@
+/* ============================================================
+   nw-brand — la lista abierta del Select (opt-in)
+   ============================================================
+
+   El `Select` es un <select> real con estilos inline, y la lista que abre
+   no se puede vestir inline: es un pseudo-elemento (`::picker(select)`).
+   Sin esta hoja, la lista es la del sistema (blanca, con la barra de scroll
+   gris de Windows). Con ella, en un navegador que tiene el select
+   personalizable (`appearance: base-select`, Chromium 135+), la lista lleva
+   la marca. En uno que no lo tiene, nada de esto aplica y queda la lista
+   nativa, igual que sin la hoja.
+
+       import 'nw-brand/components/forms/Select.css';
+
+   El `Select` pone la clase `.nw-select` (y `.nw-select-sm` con
+   `size="sm"`) en el <select>. Las clases sólo hacen algo con esta hoja.
+
+   Como un componente, sólo lee tokens de marca, nunca `--app-*` (CLAUDE.md,
+   "La capa de aplicación"): la barra de scroll repite los valores de
+   `--app-scroll-*` de `tokens/app.css` (6px, navy al 28 %, champagne al
+   agarrarla), y el `sm` los de `fieldSizes.js`. Si cambia uno, cambiar el
+   otro.
+
+   El control cerrado se dibuja igual que el nativo: la hoja sólo le cambia
+   la flecha (`::picker-icon`, la del sistema no existe con base-select) y
+   le fija lo que base-select cambia por defecto (el alto de línea y el
+   `display`), para que no cambie de tamaño. Lo demás (borde, fondo,
+   padding, radio, foco) sigue inline en `Select.jsx`.
+   ============================================================ */
+
+@supports (appearance: base-select) {
+  .nw-select,
+  .nw-select::picker(select) {
+    appearance: base-select;
+  }
+
+  /* ── El control cerrado ─────────────────────────────────── */
+
+  .nw-select {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    line-height: normal;
+  }
+
+  /* La flecha: un chevron navy dibujado con bordes, que no depende de la
+     fuente. Gira cuando la lista está abierta. */
+  .nw-select::picker-icon {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-inline-start: auto;
+    border-right: 1.5px solid var(--color-navy);
+    border-bottom: 1.5px solid var(--color-navy);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .nw-select:open::picker-icon {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  /* ── La lista abierta ───────────────────────────────────── */
+
+  .nw-select::picker(select) {
+    box-sizing: border-box;
+    margin-block: var(--space-1);
+    padding: var(--space-1) 0;
+    border: 1px solid var(--border-on-light);
+    border-radius: var(--radius-m);
+    background: var(--color-hueso);
+    color: var(--color-navy);
+    box-shadow: var(--shadow-card-on-light);
+    /* Una lista larga (horas, contactos) no pasa de 18rem (unos ocho renglones
+       chicos): después baja con su barra. */
+    max-block-size: min(18rem, 100vh - var(--space-8));
+    overflow-y: auto;
+  }
+
+  /* La barra de `.app-scroll` (tokens/app.css), con sus valores escritos
+     acá. Sólo los `::-webkit-scrollbar`: todo navegador con base-select es
+     Chromium, y si se pusieran también `scrollbar-width`/`scrollbar-color`,
+     Chromium ignoraría éstos y se perderían el ancho y el hover. */
+  .nw-select::picker(select)::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .nw-select::picker(select)::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .nw-select::picker(select)::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-navy) 28%, transparent);
+    border-radius: 999px;
+  }
+
+  .nw-select::picker(select)::-webkit-scrollbar-thumb:hover {
+    background: var(--color-champagne);
+  }
+
+  .nw-select-sm::picker(select) {
+    border-radius: 4px;
+  }
+
+  .nw-select option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--color-navy);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .nw-select-sm option {
+    padding: 6px var(--space-3);
+  }
+
+  /* El renglón del mouse o del teclado: el mismo fondo que el desplegable
+     de la web (`dropdownOption`). */
+  .nw-select option:hover,
+  .nw-select option:focus-visible {
+    background: var(--hueso-shade-10);
+    outline: none;
+  }
+
+  /* La elegida: semibold y la tilde navy. Champagne no va como tinta. */
+  .nw-select option:checked {
+    font-weight: 600;
+  }
+
+  .nw-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--color-navy);
+  }
+
+  .nw-select option:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  .nw-select option:disabled:hover {
+    background: transparent;
+  }
+}
+

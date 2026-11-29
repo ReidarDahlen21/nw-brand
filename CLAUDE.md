@@ -193,6 +193,10 @@ de improvisar uno propio en el repo consumidor. Componentes actuales:
 - `components/core/`: Badge, Button, Card, Icon, IconButton, Tag
 - `components/feedback/`: Dialog, Toast, Tooltip
 - `components/forms/`: Checkbox, Input, Radio, Select, Switch
+  (el `Select` trae además `components/forms/Select.css`, la única hoja de un
+  componente: viste la lista abierta, `::picker(select)`, que no se puede
+  poner inline. Es opt-in y sólo actúa con `appearance: base-select`; sin
+  ella, la lista es la del sistema. Ver `Select.prompt.md`.)
 - `components/navigation/`: Tabs
 
 Cada componente tiene su `.jsx`, su `.d.ts` y un `.prompt.md` con el
