@@ -128,6 +128,12 @@ Qué agrega, todo con prefijo `--app-`:
   medio (13px). Los escalones que la marca ya define aparecen en la escala
   `--app-text-*` **por referencia** (`var(--text-caption)`), no con un valor
   propio.
+- **Los escalones de una pantalla**, nombrados por rol: `--app-text-titulo`
+  (28px, el de la página), `-seccion` (16px), `-contenido` (14px) y
+  `-detalle` (13px), más `-rotulo` (11px, en mayúsculas) y `-cifra` (20px,
+  la de una tarjeta de métrica). Son alias de la escala de arriba: una
+  pantalla elige el rol y no el tamaño, y el contenido nunca mide lo mismo
+  que el título de su sección.
 - **Radios chicos** (2px, 4px), porque `--radius-s` (6px) se nota redondo en
   un control de 32px.
 - **Variantes suave y profunda de ganancia y pérdida** para las píldoras.

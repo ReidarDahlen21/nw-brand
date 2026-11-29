@@ -61,6 +61,24 @@
 
   --app-lh-dense: 1.35;               /* entre --lh-snug y --lh-normal */
 
+  /* ── Los escalones de una pantalla ────────────────────────
+     Una pantalla de producto lee en cuatro niveles, y cada uno es un paso
+     visible sobre el de abajo: si el contenido de una tarjeta mide lo mismo
+     que su título, el título deja de leerse como título. Los nombres son el
+     rol, no el tamaño, para que una pantalla elija "esto es una sección" y
+     no "esto va en 16px". Todos por referencia: no hay un valor nuevo.
+
+     El rótulo (en mayúsculas, con tracking) y la cifra destacada no son un
+     escalón más: el rótulo se lee por la forma y no por el tamaño, y la
+     cifra es el dato que una tarjeta de métrica existe para mostrar. */
+
+  --app-text-titulo: var(--text-display-m);  /* 28px — el título de la página, uno por pantalla */
+  --app-text-seccion: var(--app-text-l);     /* 16px — el título de una sección, una tarjeta o un panel */
+  --app-text-contenido: var(--app-text-m);   /* 14px — lo que se lee: el texto de una tarjeta, una lista, un formulario */
+  --app-text-detalle: var(--app-text-s);     /* 13px — lo secundario: fechas, ayudas, notas, celdas densas */
+  --app-text-rotulo: var(--app-text-2xs);    /* 11px — rótulo en mayúsculas: encabezado de tabla, etiqueta de métrica */
+  --app-text-cifra: var(--text-heading-m);   /* 20px — la cifra de una tarjeta de métrica */
+
   /* ── Radios chicos ────────────────────────────────────────
      `--radius-s` (6px) se nota redondo en un control de 32px. */
 
