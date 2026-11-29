@@ -276,7 +276,9 @@
      el navy en el shell (sidebar) y el contenido en claro. Por eso no hay
      variantes `-on-dark`, salvo ganancia y pérdida (arriba), que tienen un
      uso concreto: una cifra de mercado escrita sobre el navy del shell, y la
-     escala del mapa de calor (`--app-heat-*`), que es de un panel navy.
+     escala del mapa de calor (`--app-heat-*`), que es de un panel navy, y
+     el thumb de la barra de scroll (`--app-scroll-thumb-on-dark`), que es
+     del sidebar.
 
      Si algún día hace falta un modo oscuro de verdad, la marca ya tiene el
      vocabulario (`--surface-card-on-dark`, `--text-on-dark-primary`, y los
