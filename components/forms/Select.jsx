@@ -1,12 +1,23 @@
 import React from 'react';
 import { fieldSizes } from './fieldSizes.js';
-export function Select({label,options=[],value,onChange,style,size='md'}){
+// Un <select> real: el resto de las props (id, name, disabled, required,
+// aria-label, defaultValue…) van al control, como en Checkbox. `style` va al
+// contenedor, que es el que se ubica en la grilla del consumidor. Con `label`
+// y sin `id`, el id sale de useId para que el <label> apunte al control.
+export function Select({label,options=[],value,onChange,style,size='md',disabled=false,id,onFocus,onBlur,...rest}){
 const [focus,setFocus]=React.useState(false);
+const autoId=React.useId();
+const controlId=id??(label?autoId:undefined);
 const s=fieldSizes[size];
 return React.createElement('div',{style:{display:'flex',flexDirection:'column',gap:6,fontFamily:'var(--font-body)',...style}},
-label&&React.createElement('label',{style:{fontWeight:600,color:'var(--color-navy)',...s.label}},label),
-React.createElement('select',{value,onChange,onFocus:()=>setFocus(true),onBlur:()=>setFocus(false),style:{fontFamily:'var(--font-body)',border:'1px solid '+(focus?'var(--color-champagne)':'var(--border-on-light)'),background:'var(--color-hueso)',color:'var(--color-navy)',outline:'none',boxShadow:focus?'var(--shadow-focus)':'none',...s.control}},
-options.map((o,i)=>React.createElement('option',{key:i,value:o.value??o},o.label??o))
+label&&React.createElement('label',{htmlFor:controlId,style:{fontWeight:600,color:'var(--color-navy)',...s.label}},label),
+React.createElement('select',{...rest,id:controlId,value,onChange,disabled,
+onFocus:e=>{setFocus(true);onFocus&&onFocus(e)},
+onBlur:e=>{setFocus(false);onBlur&&onBlur(e)},
+style:{fontFamily:'var(--font-body)',border:'1px solid '+(focus?'var(--color-champagne)':'var(--border-on-light)'),background:'var(--color-hueso)',color:'var(--color-navy)',outline:'none',boxShadow:focus?'var(--shadow-focus)':'none',opacity:disabled?.45:1,cursor:disabled?'not-allowed':'pointer',width:'100%',minWidth:0,...s.control}},
+options.map((o,i)=>typeof o==='object'&&o!==null
+?React.createElement('option',{key:i,value:o.value??'',disabled:o.disabled},o.label??o.value)
+:React.createElement('option',{key:i,value:o},o))
 )
 );
 }

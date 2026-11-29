@@ -262,6 +262,14 @@
   --app-scroll-thumb-hover: var(--color-champagne);
   --app-scroll-track: transparent;
 
+  /* La misma barra sobre el navy del shell (el sidebar del admin y de
+     Órbita): el thumb navy de arriba ahí no se ve, así que se espeja a
+     hueso al 28 % (≈2,3:1 sobre navy, un poco más presente que la clara,
+     ≈1,8:1 sobre hueso: sigue siendo recesiva). El hover queda champagne,
+     que sobre navy se lee igual. Se usa con `.app-scroll-on-dark` junto a
+     `.app-scroll`. */
+  --app-scroll-thumb-on-dark: color-mix(in oklab, var(--color-hueso) 28%, transparent);
+
   /* ── Esta capa es sólo para fondo claro ───────────────────
      Las ocho variantes de arriba asumen que el contenido va sobre hueso, que
      es lo que decidió ADR 0008 de piramide-inversiones: la Aplicación lleva
@@ -289,7 +297,7 @@
 }
 
 /* ── .app-scroll ─────────────────────────────────────────────
-   La única clase de esta capa: la barra de scroll de un panel, con los
+   Las únicas clases de esta capa: la barra de scroll de un panel, con los
    tokens `--app-scroll-*`. Va en el elemento que tiene el `overflow`.
    Chrome, Edge y Safari usan los pseudo-elementos `::-webkit-scrollbar`,
    con el ancho exacto y el hover. Firefox no los tiene y usa
@@ -321,4 +329,12 @@
 
 .app-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--app-scroll-thumb-hover);
+}
+
+/* La variante para fondo oscuro: va junto a `.app-scroll`
+   (`class="app-scroll app-scroll-on-dark"`) y sólo cambia el thumb. Los
+   pseudo-elementos y `scrollbar-color` resuelven el `var()` contra el
+   elemento, así que alcanza con redefinir el token acá. */
+.app-scroll-on-dark {
+  --app-scroll-thumb: var(--app-scroll-thumb-on-dark);
 }
