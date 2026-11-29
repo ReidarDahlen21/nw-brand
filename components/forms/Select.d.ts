@@ -4,6 +4,8 @@ export interface SelectOption {
   value?: string;
   /** Una opción que se ve pero no se elige (p. ej. "elegí cuál" cuando hay más de una). */
   disabled?: boolean;
+  /** El hint del navegador al pasar por la opción en la lista abierta. */
+  title?: string;
 }
 export interface SelectProps
   extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'value' | 'onChange' | 'style' | 'size' | 'children'> {

@@ -16,7 +16,7 @@ onFocus:e=>{setFocus(true);onFocus&&onFocus(e)},
 onBlur:e=>{setFocus(false);onBlur&&onBlur(e)},
 style:{fontFamily:'var(--font-body)',border:'1px solid '+(focus?'var(--color-champagne)':'var(--border-on-light)'),background:'var(--color-hueso)',color:'var(--color-navy)',outline:'none',boxShadow:focus?'var(--shadow-focus)':'none',opacity:disabled?.45:1,cursor:disabled?'not-allowed':'pointer',width:'100%',minWidth:0,...s.control}},
 options.map((o,i)=>typeof o==='object'&&o!==null
-?React.createElement('option',{key:i,value:o.value??'',disabled:o.disabled},o.label??o.value)
+?React.createElement('option',{key:i,value:o.value??'',disabled:o.disabled,title:o.title},o.label??o.value)
 :React.createElement('option',{key:i,value:o},o))
 )
 );
