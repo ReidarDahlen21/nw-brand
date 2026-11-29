@@ -5,9 +5,10 @@ import React from 'react';
 // `sm` es la densidad de aplicación, armada con tokens de marca (un componente
 // no puede leer `--app-*`, CLAUDE.md "La capa de aplicación"): 14px, como
 // `--app-text-m`, y 32px de alto, como `--app-control-h`, para que en la fila
-// del título de una página no la baje. `md` es el tamaño de marca: 16px, 48px.
+// del título de una página no la baje (18px de línea + 12px de padding + el
+// borde de 2px). `md` es el tamaño de marca: 16px, 48px.
 const sizes={
-sm:{bar:{gap:'var(--space-5)'},tab:{fontSize:'var(--text-body-s)',lineHeight:'var(--lh-snug)',padding:'6px 2px'}},
+sm:{bar:{gap:'var(--space-5)'},tab:{fontSize:'var(--text-body-s)',lineHeight:'1.125rem',padding:'6px 2px'}},
 md:{bar:{gap:'var(--space-6)'},tab:{fontSize:'var(--text-body-m)',padding:'12px 2px'}}
 };
 export function Tabs({tabs=[],active,onChange,onDark=false,size='md'}){
