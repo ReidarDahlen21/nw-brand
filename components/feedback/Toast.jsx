@@ -1,9 +1,18 @@
 import React from 'react';
 import { Icon } from '../core/Icon.jsx';
+// La × es un <button> real: se alcanza con Tab, cierra con Enter o espacio y el
+// lector de pantalla la anuncia como "Cerrar". El foco se dibuja sólo con teclado
+// (:focus-visible), con --shadow-focus, como en Tabs.
 const tones={success:'var(--color-success)',danger:'var(--color-danger)',neutral:'var(--color-navy)'};
 export function Toast({tone='neutral',children,onClose}){
+const [hover,setHover]=React.useState(false);
+const [focus,setFocus]=React.useState(false);
 return React.createElement('div',{style:{display:'flex',alignItems:'center',gap:12,background:'var(--color-navy)',color:'var(--color-hueso)',borderRadius:'var(--radius-m)',padding:'14px 18px',boxShadow:'var(--shadow-card-on-dark)',borderLeft:'3px solid '+(tones[tone]||tones.neutral),fontFamily:'var(--font-body)',fontSize:'var(--text-body-s)',maxWidth:360}},
 React.createElement('span',{style:{flex:1}},children),
-onClose&&React.createElement('span',{onClick:onClose,style:{cursor:'pointer',color:'var(--slate-tint-40)',display:'inline-flex'}},React.createElement(Icon,{name:'x',size:16}))
+onClose&&React.createElement('button',{type:'button','aria-label':'Cerrar',onClick:onClose,
+onFocus:e=>setFocus(e.currentTarget.matches(':focus-visible')),onBlur:()=>setFocus(false),
+onMouseEnter:()=>setHover(true),onMouseLeave:()=>setHover(false),
+style:{appearance:'none',background:'none',border:'none',padding:0,margin:0,cursor:'pointer',color:hover||focus?'var(--color-hueso)':'var(--slate-tint-40)',display:'inline-flex',borderRadius:'var(--radius-s)',outline:'none',boxShadow:focus?'var(--shadow-focus)':'none',transition:'color var(--duration-fast)'}},
+React.createElement(Icon,{name:'x',size:16}))
 );
 }
